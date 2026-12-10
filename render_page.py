@@ -20,7 +20,7 @@ def li(f):
     return f'<li><img src="{e(f["icon"])}" alt=""><div><a href="{e(f["url"])}" target="_blank" rel="noopener">{e(f["title"])}</a><span>{e(f["author"])}　{e(f["at"])}</span></div></li>'
 fl=''.join(li(f) for f in d['flags'] if f['kind']=='flag')
 rl=''.join(li(f) for f in d['flags'] if f['kind']=='read')
-page=f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+page=f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>黄金世代 同期名簿(試作)</title><style>
 body{{background:#dff1ff url(bg.jpg) center top/cover fixed no-repeat}}#veil{{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(238,248,255,.94) 0,rgba(238,248,255,.9) 420px,rgba(232,246,255,.74) 720px,rgba(246,251,255,.86));-webkit-mask-image:linear-gradient(#000 calc(100% - 45vh),transparent);mask-image:linear-gradient(#000 calc(100% - 45vh),transparent)}}.reveal{{height:105vh}}
 body{{font-family:system-ui,"Yu Gothic",sans-serif;color:#1f3350;padding:16px;max-width:980px;margin:auto}}
