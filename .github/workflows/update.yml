@@ -23,7 +23,7 @@ jobs:
           python build_roster.py
           python render_page.py
           mkdir site
-          cp index.html bg.jpg logo.png cheer.png site/
+          cp index.html bg.jpg logo.png cheer.png ogp.png site/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
