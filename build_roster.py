@@ -121,6 +121,6 @@ rows.sort(key=lambda r:({'同期':0,'サポーター':1,'先輩':2,'確認待ち
 gen={}
 for r in rows:
     for n in r['gen_names']:gen[n]=gen.get(n,0)+1
-out={'built':time.strftime('%Y-%m-%d %H:%M'),'people':rows,'gen':sorted(gen.items(),key=lambda x:-x[1]),'flags':flags,'hosts':HOSTS,'total_comments':len(comments)}
+out={'built':time.strftime('%Y-%m-%d %H:%M',time.gmtime(time.time()+9*3600)),'people':rows,'gen':sorted(gen.items(),key=lambda x:-x[1]),'flags':flags,'hosts':HOSTS,'total_comments':len(comments)}
 json.dump(out,open(os.path.join(HERE,'roster.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('人',len(rows),'同期',sum(r['kubun']=='同期' for r in rows),'サポーター',sum(r['kubun']=='サポーター' for r in rows),'先輩',sum(r['kubun']=='先輩' for r in rows),'確認待ち',sum(r['kubun']=='確認待ち' for r in rows),'旗の記事',len(flags),'世代名',len(gen))
