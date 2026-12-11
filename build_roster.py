@@ -98,12 +98,17 @@ for u,p in people.items():
 json.dump(cache,open(cache_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 # 3) 旗の記事(タグ)
 flags=[];seen=set()
+roster_names={r['urlname'] for r in rows}
+block_keys=set(over.get('_載せない記事',[]))  # overrides.json: {"_載せない記事":["n記事キー",...]}
 for tag in ['黄金世代','2026年下半期組','2026年下半期']:
     for p in range(1,7):
         d=get(f"https://note.com/api/v3/hashtags/{urllib.parse.quote(tag)}/notes?order=new&page={p}")
         if not d:break
         for n in d['data']['notes']:
             if n['key'] in ARTICLES:continue
+            if n['key'] in block_keys:continue
+            # #黄金世代 は一般的なタグ(アイドル等)なので、名簿に載っている人の記事だけ拾う
+            if tag=='黄金世代' and n['user']['urlname'] not in roster_names:continue
             if n['key'] in seen or n['publish_at']<'2026-12-10T22:00':continue
             seen.add(n['key'])
             flags.append({'author':n['user']['nickname'],'urlname':n['user']['urlname'],'icon':n['user'].get('profile_image_url',''),'title':n['name'],'kind':'flag','url':f"https://note.com/{n['user']['urlname']}/n/{n['key']}",'at':n['publish_at'][:16].replace('T',' ')})
