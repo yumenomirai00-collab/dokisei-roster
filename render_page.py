@@ -21,7 +21,11 @@ def li(f):
 fl=''.join(li(f) for f in d['flags'] if f['kind']=='flag')
 rl=''.join(li(f) for f in d['flags'] if f['kind']=='read')
 page=f'''<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>黄金世代 同期名簿(試作)</title><style>
+<title>黄金世代 同期名簿</title>
+<meta property="og:type" content="website"><meta property="og:title" content="【完全自動更新】黄金世代 同期名簿">
+<meta property="og:description" content="2026年下半期組＝黄金世代。同期・サポーター・先輩のみんなが見つかる名簿です(10分おきに自動更新)">
+<meta property="og:image" content="https://yumenomirai00-collab.github.io/dokisei-roster/ogp.png?v=1"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://yumenomirai00-collab.github.io/dokisei-roster/"><meta name="twitter:card" content="summary_large_image"><style>
 body{{background:#dff1ff url(bg.jpg) center top/cover fixed no-repeat}}#veil{{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none;background:linear-gradient(rgba(238,248,255,.94) 0,rgba(238,248,255,.9) 420px,rgba(232,246,255,.74) 720px,rgba(246,251,255,.86));-webkit-mask-image:linear-gradient(#000 calc(100% - 45vh),transparent);mask-image:linear-gradient(#000 calc(100% - 45vh),transparent)}}.reveal{{height:105vh}}
 body{{font-family:system-ui,"Yu Gothic",sans-serif;color:#1f3350;padding:16px;max-width:980px;margin:auto}}
 h2,.sub,.bar,ul,h1{{text-shadow:0 0 6px #fff,0 0 3px #fff}}
