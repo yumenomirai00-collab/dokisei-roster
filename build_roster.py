@@ -132,7 +132,10 @@ HOST_NAMES={'koakumako':'こあく まこ','wakamon_manga':'わかモン'}
 for hu,hk in HOSTS.items():
     hd=get(f"https://note.com/api/v2/creators/{hu}");time.sleep(.25)
     hd=(hd or {}).get('data',{})
-    host_people.append({'urlname':hu,'name':HOST_NAMES.get(hu,hu),'icon':hd.get('profileImageUrl',''),'profile':f"https://note.com/{hu}",'article':f"https://note.com/{hu}/n/{hk}"})
+    hf=first_note(hu)  # 最初の記事の日付(キャッシュ)
+    hc=get(f"https://note.com/api/v2/creators/{hu}/contents?kind=note&page=1");time.sleep(.25)
+    hcount=((hc or {}).get('data',{}) or {}).get('totalCount') or hf.get('count')  # 記事数は毎回最新
+    host_people.append({'first_note':hf.get('first'),'note_count':hcount,'urlname':hu,'name':HOST_NAMES.get(hu,hu),'icon':hd.get('profileImageUrl',''),'profile':f"https://note.com/{hu}",'article':f"https://note.com/{hu}/n/{hk}"})
 out={'host_people':host_people,'built':time.strftime('%Y-%m-%d %H:%M',time.gmtime(time.time()+9*3600)),'people':rows,'gen':sorted(gen.items(),key=lambda x:-x[1]),'flags':flags,'hosts':HOSTS,'total_comments':len(comments)}
 json.dump(out,open(os.path.join(HERE,'roster.json'),'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 print('人',len(rows),'同期',sum(r['kubun']=='同期' for r in rows),'サポーター',sum(r['kubun']=='サポーター' for r in rows),'先輩',sum(r['kubun']=='先輩' for r in rows),'確認待ち',sum(r['kubun']=='確認待ち' for r in rows),'旗の記事',len(flags),'世代名',len(gen))
