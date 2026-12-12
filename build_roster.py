@@ -94,6 +94,7 @@ for u,p in people.items():
     if o.get('載せない'):continue
     if o.get('区分'):row['kubun']=o['区分'];row['check']=''
     if o.get('世代名'):row['gen_names']=o['世代名']
+    if o.get('記事'):row['read_urls']=list(dict.fromkeys(row['read_urls']+o['記事']))  # 返信で書かれた記事URLを手動で足す(返信は読まないため)
     rows.append(row)
 json.dump(cache,open(cache_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 # 3) 旗の記事(タグ)
