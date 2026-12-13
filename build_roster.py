@@ -101,7 +101,7 @@ json.dump(cache,open(cache_p,'w',encoding='utf-8'),ensure_ascii=False,indent=1)
 flags=[];seen=set()
 roster_names={r['urlname'] for r in rows}
 block_keys=set(over.get('_載せない記事',[]))  # overrides.json: {"_載せない記事":["n記事キー",...]}
-for tag in ['黄金世代','2026年下半期組','2026年下半期']:
+for tag in ['黄金世代','2026年下半期組','2026年下半期','2026年下半期黄金世代']:
     for p in range(1,7):
         d=get(f"https://note.com/api/v3/hashtags/{urllib.parse.quote(tag)}/notes?order=new&page={p}")
         if not d:break
