@@ -1,9 +1,36 @@
 {
- "deft_sedum9479": {"区分": "同期"},
- "suiriu_noote2222": {"区分": "同期"},
- "futurelnve5r": {"区分": "同期"},
- "bitco_mojihokori": {"世代名": ["Freedom"], "記事": ["https://note.com/bitco_mojihokori/n/na02859ec6aee"]},
- "bold_auklet950": {"世代名": ["新風黄金世代"]},
- "akemi0730": {"記事": ["https://note.com/akemi0730/n/nf9fa294ade57"]},
- "_載せない記事": ["n058f1e806da9", "n2bdf9702c3a7"]
+ "deft_sedum9479": {
+  "区分": "同期"
+ },
+ "suiriu_noote2222": {
+  "区分": "同期"
+ },
+ "futurelnve5r": {
+  "区分": "同期"
+ },
+ "bitco_mojihokori": {
+  "世代名": [
+   "Freedom"
+  ],
+  "記事": [
+   "https://note.com/bitco_mojihokori/n/na02859ec6aee"
+  ]
+ },
+ "bold_auklet950": {
+  "世代名": [
+   "新風黄金世代"
+  ]
+ },
+ "akemi0730": {
+  "記事": [
+   "https://note.com/akemi0730/n/nf9fa294ade57"
+  ]
+ },
+ "_載せない記事": [
+  "n058f1e806da9",
+  "n2bdf9702c3a7"
+ ],
+ "kanae_kanaerujp": {
+  "載せない": true
+ }
 }
